@@ -1,0 +1,17 @@
+{
+  "name": "Find Me",
+  "short_name": "Find Me",
+  "description": "Discover verified 18+ social companions for coffee, movies, shopping, events, and city exploring across India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b050a",
+  "theme_color": "#ec4899",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
