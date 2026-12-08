@@ -23,9 +23,13 @@ import kycRoutes from './routes/kyc.js';
 const app = express();
 const server = http.createServer(app);
 
+const allowedOrigins = Array.from(
+  new Set([...(env.frontendUrls || [env.frontendUrl]), 'http://localhost:5173', 'http://127.0.0.1:5173'])
+);
+
 const io = new SocketServer(server, {
   cors: {
-    origin: [env.frontendUrl, 'http://localhost:5173', 'http://127.0.0.1:5173'],
+    origin: allowedOrigins,
     credentials: true,
   },
 });
@@ -80,7 +84,7 @@ app.use(
 );
 app.use(
   cors({
-    origin: [env.frontendUrl, 'http://localhost:5173', 'http://127.0.0.1:5173'],
+    origin: allowedOrigins,
     credentials: true,
   })
 );

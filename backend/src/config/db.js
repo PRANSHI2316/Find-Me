@@ -3,8 +3,15 @@ import { env } from './env.js';
 
 const { Pool } = pg;
 
+const needsSsl =
+  Boolean(env.databaseUrl) &&
+  (env.databaseUrl.includes('sslmode=require') ||
+    env.databaseUrl.includes('render.com') ||
+    env.databaseUrl.includes('supabase.'));
+
 export const pool = new Pool({
   connectionString: env.databaseUrl,
+  ...(needsSsl ? { ssl: { rejectUnauthorized: false } } : {}),
 });
 
 pool.on('error', (err) => {
