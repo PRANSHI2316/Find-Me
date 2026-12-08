@@ -22,7 +22,6 @@
     "multer": "^1.4.5-lts.1",
     "nodemailer": "^10.6.1",
     "pg": "^8.13.1",
-    "plusone-platform": "file:..",
     "razorpay": "^2.9.5",
     "socket.io": "^4.8.1"
   }
